@@ -1,0 +1,18 @@
+# Virtual environment
+env/
+.venv/
+
+# Environment secrets
+.env
+
+# Python
+__pycache__/
+*.pyc
+
+# Django
+db.sqlite3
+db.sqlite3.backup
+
+# Editor / OS
+.vscode/
+desktop.ini

@@ -1,0 +1,56 @@
+### register a user
+POST http://127.0.0.1:8000/auth/register/
+Content-Type: application/json
+
+{
+    "username": "alice",
+    "password": "secret123",
+    "role": "Admin"
+}
+
+### login 
+POST http://127.0.0.1:8000/auth/login/
+Content-Type: application/json
+
+{
+    "username": "alice",
+    "password": "secret123"
+}
+
+### listing all students (no token)
+GET http://127.0.0.1:8000/students/
+
+### listing all students (with token)
+GET http://127.0.0.1:8000/students/
+Authorization: Bearer <PASTE_ACCESS_TOKEN>
+
+### create a student
+POST http://127.0.0.1:8000/students/
+Authorization: Bearer <PASTE_ACCESS_TOKEN>
+Content-Type: application/json
+
+{
+    "name": "John Doe",
+    "roll_number": "R001",
+    "course": "Computer Science",
+    "age": 20,
+    "place": "Kochi"
+}
+
+### retrieve a student
+GET http://127.0.0.1:8000/students/1/
+Authorization: Bearer <PASTE_ACCESS_TOKEN>
+
+### update a student (partial)
+PATCH http://127.0.0.1:8000/students/1/
+Authorization: Bearer <PASTE_ACCESS_TOKEN>
+Content-Type: application/json
+
+{
+    "age": 21,
+    "place": "Mumbai"
+}
+
+### delete a student (soft delete)
+DELETE http://127.0.0.1:8000/students/1/
+Authorization: Bearer <PASTE_ACCESS_TOKEN>
